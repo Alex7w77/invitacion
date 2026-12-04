@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Una invitación ✨</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    background: linear-gradient(160deg, #fdf3e7, #f7d9c4 50%, #e9c6d9);
+    display: flex; align-items: center; justify-content: center;
+    color: #4a2c22; touch-action: none; user-select: none;
+  }
+  .float-heart {
+    position: fixed; bottom: -40px; font-size: 22px; opacity: .55;
+    animation: subir linear forwards; pointer-events: none;
+  }
+  @keyframes subir { to { transform: translateY(-115vh) rotate(25deg); opacity: 0; } }
+
+  .card {
+    position: relative; z-index: 2;
+    background: rgba(255,255,255,.88); backdrop-filter: blur(6px);
+    width: min(92vw, 420px); padding: 34px 26px 30px; border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(120, 70, 50, .22); text-align: center;
+  }
+  .emoji { font-size: 64px; animation: latido 1.1s infinite; display: inline-block; }
+  @keyframes latido { 0%,100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.12); } }
+  h1 { font-size: 1.7rem; margin: 12px 0 6px; line-height: 1.25; }
+  p.sub { font-size: 1rem; opacity: .8; margin-bottom: 26px; }
+  .botones { display: flex; gap: 14px; justify-content: center; align-items: center; min-height: 64px; flex-wrap: wrap; }
+  button {
+    font: inherit; font-weight: 700; border: none; border-radius: 999px; cursor: pointer;
+    padding: 14px 30px; font-size: 1.1rem; transition: transform .25s, font-size .25s, padding .25s;
+  }
+  #si { background: linear-gradient(135deg, #f0896a, #d9604a); color: #fff; box-shadow: 0 8px 20px rgba(217,96,74,.4); }
+  #si:active { transform: scale(.95); }
+  #no {
+    background: #fff; color: #9a5a45; border: 2px solid #ebc3ae;
+    transition: left .28s cubic-bezier(.3,1.4,.5,1), top .28s cubic-bezier(.3,1.4,.5,1);
+    z-index: 5; white-space: nowrap;
+  }
+  #no.huyendo { position: fixed; }
+
+  /* Pantalla final */
+  #final {
+    position: fixed; inset: 0; z-index: 10; display: none;
+    align-items: center; justify-content: center; padding: 20px;
+    background: linear-gradient(160deg, #fdf6ec, #f3dccb);
+  }
+  #final .card { animation: aparecer .6s cubic-bezier(.3,1.5,.5,1); }
+  @keyframes aparecer { from { transform: scale(.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  #final h1 { font-size: 2rem; }
+  #pregunta h1 { font-size: 1.5rem; }
+  #final { touch-action: auto; user-select: auto; }
+  .campos { display: grid; gap: 12px; text-align: left; margin: 4px 0 6px; }
+  .campos label { font-weight: 700; font-size: .95rem; }
+  .campos input {
+    width: 100%; margin-top: 6px; font: inherit; font-size: 16px; padding: 12px 14px;
+    border: 2px solid #ebc3ae; border-radius: 14px; background: #fff; color: #4a2c22;
+  }
+  .campos input:focus { outline: 3px solid #f0896a55; border-color: #d9604a; }
+  #whatsapp {
+    display: inline-block; margin-top: 18px; text-decoration: none; background: #25d366; color: #fff;
+    padding: 14px 24px; border-radius: 999px; font-weight: 700; transition: opacity .2s;
+  }
+  #whatsapp.off { opacity: .45; pointer-events: none; }
+  #aviso { font-size: .85rem; opacity: .7; margin-top: 10px; }
+  .confeti { position: fixed; top: -30px; font-size: 26px; pointer-events: none; z-index: 11; animation: caer linear forwards; }
+  @keyframes caer { to { transform: translateY(110vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="card" id="pregunta">
+  <div class="emoji">✉️</div>
+  <h1 id="titulo">Entonces, señorita Lucero…</h1>
+  <p class="sub" style="margin-bottom:12px">Como no me debes nada, me gustaría invitarte a algo por voluntad propia. 😂</p>
+  <p style="font-size:1.15rem;font-weight:700;margin-bottom:8px">¿Qué te parece si escapamos un ratito de la rutina y salimos a compartir algo?</p>
+  <p class="sub" style="margin-bottom:22px">Prometo buena conversación y uno que otro momento divertido. 😉</p>
+  <div class="botones">
+    <button id="si">¡Acepto! 😄</button>
+    <button id="no">No</button>
+  </div>
+</div>
+
+<div id="final">
+  <div class="card">
+    <div class="emoji">😊</div>
+    <h1>¡Trato hecho, señorita Lucero!</h1>
+    <p class="sub" style="margin-bottom:10px">No hay marcha atrás, el pacto de escapada de la rutina está firmado. ✍️</p>
+    <p class="sub">Elige el día y la hora que mejor te acomoden 📅</p>
+    <div class="campos">
+      <label>Día<input type="date" id="fecha"></label>
+      <label>Hora<input type="time" id="hora"></label>
+    </div>
+    <a id="whatsapp" class="off" target="_blank" rel="noopener">Enviar por WhatsApp 💬</a>
+    <p id="aviso">Elige día y hora para enviar</p>
+  </div>
+</div>
+
+<script>
+  /* ====== PERSONALIZA AQUÍ ====== */
+  const WHATSAPP = "51948369931";   // código de país + número
+  /* ============================== */
+
+  // Fecha mínima = hoy (hora local)
+  const fecha = document.getElementById("fecha");
+  const hora = document.getElementById("hora");
+  const wa = document.getElementById("whatsapp");
+  const aviso = document.getElementById("aviso");
+  const hoy = new Date();
+  fecha.min = `${hoy.getFullYear()}-${String(hoy.getMonth()+1).padStart(2,"0")}-${String(hoy.getDate()).padStart(2,"0")}`;
+
+  function actualizarEnlace() {
+    if (!fecha.value || !hora.value) { wa.classList.add("off"); aviso.textContent = "Elige día y hora para enviar"; return; }
+    const [a, m, d] = fecha.value.split("-").map(Number);
+    const [hh, mm] = hora.value.split(":").map(Number);
+    const f = new Date(a, m - 1, d, hh, mm);
+    const dia = f.toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "long" });
+    const hr = f.toLocaleTimeString("es-PE", { hour: "numeric", minute: "2-digit", hour12: true });
+    const texto = `¡Hola! 😊 Acepto la invitación.\n📅 Día: ${dia}\n🕒 Hora: ${hr}\n— Lucero`;
+    wa.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+    wa.classList.remove("off");
+    aviso.textContent = `Cita: ${dia} a las ${hr} ✨`;
+  }
+  fecha.addEventListener("input", actualizarEnlace);
+  hora.addEventListener("input", actualizarEnlace);
+  fecha.addEventListener("change", actualizarEnlace);
+  hora.addEventListener("change", actualizarEnlace);
+
+  const no = document.getElementById("no");
+  const si = document.getElementById("si");
+  const frasesNo = ["No", "¿Segura? 🙂", "Casi…", "¡Por aquí no! 😄", "Error 404 😅",
+                    "Este botón se fue de paseo", "Prueba el otro 👉", "Nop 😄", "Casi lo logras 😂", "Ya casi…"];
+  let intentos = 0;
+  const DISTANCIA = 110; // px: qué tan cerca puede acercarse el dedo/mouse
+
+  function escapar(px, py) {
+    const r = no.getBoundingClientRect();
+    if (!no.classList.contains("huyendo")) {
+      // Fijar en su sitio actual antes de empezar a huir
+      no.style.left = r.left + "px";
+      no.style.top = r.top + "px";
+      no.classList.add("huyendo");
+      void no.offsetWidth;
+    }
+    const w = r.width, h = r.height, m = 12;
+    const maxX = window.innerWidth - w - m, maxY = window.innerHeight - h - m;
+    let x, y, tries = 0;
+    do {
+      x = m + Math.random() * (maxX - m);
+      y = m + Math.random() * (maxY - m);
+      tries++;
+    } while (Math.hypot(x + w/2 - px, y + h/2 - py) < DISTANCIA * 2 && tries < 40);
+    no.style.left = x + "px";
+    no.style.top = y + "px";
+
+    intentos++;
+    no.textContent = frasesNo[intentos % frasesNo.length];
+    const escala = Math.min(1 + intentos * 0.08, 2.2);
+    si.style.transform = `scale(${escala})`;
+  }
+
+  function cerca(px, py) {
+    if (no.style.display === "none") return false;
+    const r = no.getBoundingClientRect();
+    const cx = r.left + r.width/2, cy = r.top + r.height/2;
+    const dx = Math.max(Math.abs(px - cx) - r.width/2, 0);
+    const dy = Math.max(Math.abs(py - cy) - r.height/2, 0);
+    return Math.hypot(dx, dy) < DISTANCIA * 0.6;
+  }
+
+  // Mouse / lápiz: huye al acercarse
+  document.addEventListener("pointermove", e => { if (cerca(e.clientX, e.clientY)) escapar(e.clientX, e.clientY); });
+  // Táctil: si el dedo toca cerca o encima, huye
+  document.addEventListener("touchstart", e => {
+    const t = e.touches[0];
+    if (cerca(t.clientX, t.clientY)) { e.preventDefault(); escapar(t.clientX, t.clientY); }
+  }, { passive: false });
+  document.addEventListener("touchmove", e => {
+    const t = e.touches[0];
+    if (cerca(t.clientX, t.clientY)) escapar(t.clientX, t.clientY);
+  }, { passive: true });
+  // Por si acaso logra presionarlo (teclado, etc.): nunca rechaza
+  ["pointerdown", "mousedown", "click", "focus"].forEach(ev =>
+    no.addEventListener(ev, e => {
+      e.preventDefault(); no.blur();
+      const r = no.getBoundingClientRect();
+      escapar(r.left + r.width/2, r.top + r.height/2);
+    })
+  );
+  window.addEventListener("resize", () => {
+    if (!no.classList.contains("huyendo")) return;
+    const r = no.getBoundingClientRect();
+    no.style.left = Math.min(r.left, window.innerWidth - r.width - 12) + "px";
+    no.style.top = Math.min(r.top, window.innerHeight - r.height - 12) + "px";
+  });
+
+  // Corazones flotando de fondo
+  setInterval(() => {
+    const c = document.createElement("div");
+    c.className = "float-heart";
+    c.textContent = ["✨","🌸","☁️","🌼","⭐"][Math.floor(Math.random()*5)];
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.animationDuration = 5 + Math.random() * 5 + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 10000);
+  }, 900);
+
+  // ¡Dijo que sí!
+  si.addEventListener("click", () => {
+    document.getElementById("pregunta").style.display = "none";
+    no.style.display = "none";
+    document.getElementById("final").style.display = "flex";
+    const lluvia = setInterval(() => {
+      const c = document.createElement("div");
+      c.className = "confeti";
+      c.textContent = ["🎉","✨","🌼","🎈","⭐"][Math.floor(Math.random()*5)];
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.animationDuration = 2 + Math.random() * 2.5 + "s";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5000);
+    }, 90);
+    setTimeout(() => clearInterval(lluvia), 6000);
+  });
+</script>
+</body>
+</html>
