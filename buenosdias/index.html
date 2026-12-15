@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buenos días, Lucero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, tranquilo, sincero
+   IDEA: una carta de amanecer con dos fotos tipo polaroid
+   PICTURE: sol que sale sobre un cielo durazno, fotos inclinadas como recuerdos
+   COLOUR and TYPE: durazno/miel con un toque coral; Dancing Script + Nunito
+   LAYOUT: saludo, fotos, carta, firma; una columna en celular */
+:root{color-scheme:light;--ink:#4a2c22;--soft:#7a5446;--acc:#e07a5f;--paper:#fffaf3}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font:17px/1.7 "Nunito",system-ui,sans-serif;color:var(--ink);overflow-x:clip;
+  background:linear-gradient(180deg,#ffd9b8 0%,#ffe9cf 35%,#fff6ea 70%,#fffaf3 100%);min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.cielo{position:relative;text-align:center;padding:56px 20px 30px;overflow:hidden}
+.sol{width:150px;height:150px;border-radius:50%;margin:0 auto 18px;
+  background:radial-gradient(circle,#fff3c4 0%,#ffd27a 45%,#ffb26b 70%,rgba(255,178,107,0) 72%);
+  box-shadow:0 0 80px 30px rgba(255,200,120,.55);animation:salir 2.4s ease-out both}
+@keyframes salir{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.nube{position:absolute;background:#fff;border-radius:999px;opacity:.75;animation:flotar 40s linear infinite}
+.nube::before,.nube::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.n1{width:120px;height:34px;top:70px;left:-140px}
+.n1::before{width:56px;height:56px;top:-26px;left:20px}.n1::after{width:42px;height:42px;top:-18px;left:62px}
+.n2{width:90px;height:26px;top:150px;left:-120px;animation-duration:55s;animation-delay:-20s}
+.n2::before{width:40px;height:40px;top:-20px;left:16px}.n2::after{width:30px;height:30px;top:-12px;left:46px}
+@keyframes flotar{to{transform:translateX(calc(100vw + 300px))}}
+h1{font-family:"Dancing Script",cursive;font-size:clamp(44px,11vw,64px);line-height:1.05;color:#c8553d;
+  text-wrap:balance;animation:aparecer 1.4s .6s ease-out both}
+.lema{max-width:30ch;margin:12px auto 0;color:var(--soft);font-size:17px;animation:aparecer 1.4s 1s ease-out both}
+@keyframes aparecer{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+<header class="cielo">
+  <div class="nube n1"></div><div class="nube n2"></div>
+  <div class="sol" aria-hidden="true"></div>
+  <h1>Buenos días, Lucero</h1>
+  <p class="lema">Que el sol de hoy te salude con la misma luz que tú regalas sin darte cuenta ☀️</p>
+</header>
+
+<style>
+.fotos{display:flex;justify-content:center;gap:clamp(12px,4vw,34px);padding:14px 16px 8px;flex-wrap:wrap}
+.polaroid{background:#fff;padding:10px 10px 0;border-radius:6px;width:min(44vw,250px);
+  box-shadow:0 14px 34px rgba(120,70,40,.22);animation:aparecer 1.2s 1.3s ease-out both}
+.polaroid:nth-child(1){transform:rotate(-4deg)}
+.polaroid:nth-child(2){transform:rotate(3.5deg);margin-top:28px;animation-delay:1.6s}
+.polaroid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.polaroid figcaption{font-family:"Dancing Script",cursive;font-size:clamp(17px,4.6vw,22px);
+  text-align:center;padding:8px 4px 12px;color:var(--ink);line-height:1.2}
+</style>
+<section class="fotos">
+  <figure class="polaroid">
+    <img src="noche.jpg" alt="Lucero en la plaza de noche">
+    <figcaption>Hasta la noche se ve más bonita contigo ✨</figcaption>
+  </figure>
+  <figure class="polaroid">
+    <img src="fuerte.jpg" alt="Lucero" style="aspect-ratio:1/1">
+    <figcaption>Más fuerte y con el corazón tranquilo 🌙</figcaption>
+  </figure>
+</section>
+
+<style>
+.carta{max-width:560px;margin:30px auto 0;padding:0 20px}
+.hoja{background:var(--paper);border-radius:20px;padding:30px 26px;
+  box-shadow:0 10px 30px rgba(120,70,40,.12);border:1px solid #f4e2cf}
+.hoja p{margin-bottom:16px;opacity:0;transform:translateY(12px);transition:opacity 1s,transform 1s}
+.hoja p.ver{opacity:1;transform:none}
+.hoja .fuerte{font-weight:700;color:#c8553d}
+.firma{font-family:"Dancing Script",cursive;font-size:30px;text-align:right;color:#c8553d;margin-bottom:0!important}
+</style>
+<main class="carta">
+  <div class="hoja">
+    <p>Hoy quería empezar tu día con algo sencillo, pero sincero:</p>
+    <p class="fuerte">eres una mujer maravillosa.</p>
+    <p>Tienes esa forma tan tuya de iluminar un lugar sin proponértelo. Con una sonrisa auténtica, con tu manera de ser y con una calidez que se queda en la memoria de quien tiene la suerte de cruzarse contigo.</p>
+    <p>Y sí, quizá no fue un año fácil, pero aquí sigues: más fuerte y con el corazón tranquilo. Eso dice muchísimo de ti, y es admirable.</p>
+    <p>Ojalá hoy te pasen cosas bonitas, que todo te salga bien y que el día te trate con el mismo cariño que mereces. Y si en algún momento se pone pesado, recuerda lo valiosa que eres.</p>
+    <p>Que tengas un día tan lindo como tú. 🌼</p>
+    <p class="firma">— Alex</p>
+  </div>
+</main>
+
+<style>
+.invita{max-width:560px;margin:34px auto 0;padding:0 20px;text-align:center}
+.noche{background:linear-gradient(160deg,#2f2a4a,#4a3a5e 60%,#6b4a5e);color:#fff4e6;border-radius:22px;
+  padding:30px 24px 26px;box-shadow:0 14px 34px rgba(47,42,74,.35);position:relative;overflow:hidden}
+.noche::before{content:"";display:block;width:46px;height:46px;border-radius:50%;
+  margin:0 auto 14px;transform:translateX(6px);box-shadow:-12px 6px 0 0 #ffe7a8}
+.noche h2{font-family:"Dancing Script",cursive;font-size:clamp(32px,8vw,42px);line-height:1.1;margin-bottom:10px;color:#ffe7a8}
+.noche p{color:#f1dfe6;margin-bottom:18px}
+.noche label{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
+.noche input{font:inherit;min-width:180px;font-size:16px;padding:10px 14px;border-radius:12px;border:2px solid #8a6f8f;
+  background:#fffaf3;color:#4a2c22;min-height:44px}
+.acc{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:18px}
+.acc a{text-decoration:none;font-weight:700;border-radius:999px;padding:13px 26px;min-height:44px}
+.si.off{opacity:.45;pointer-events:none}
+.si{background:#ffd27a;color:#3a2a1e;box-shadow:0 8px 20px rgba(255,210,122,.35)}
+.otro{color:#f1dfe6;font-size:15px;text-decoration:underline!important;padding:6px 10px!important}
+</style>
+<section class="invita">
+  <div class="noche">
+    <h2>¿Y si hoy en la noche cambiamos la rutina?</h2>
+    <p>Te invito a salir un rato esta noche: caminar, conversar y pasarla bien. Algo tranquilo, sin apuros. 🌙</p>
+    <label for="hora">Tú eliges la hora 🕒</label>
+    <input type="time" id="hora">
+    <small id="aviso" style="display:block;margin-top:8px;font-size:14px;color:#e8d3dc">Elige una hora para confirmar</small>
+    <div class="acc">
+      <a class="si off" id="vamos" target="_blank" rel="noopener">¡Vamos! 😄</a>
+      <a class="otro" id="otro" target="_blank" rel="noopener">Hoy no puedo, ¿otro día?</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.pie{text-align:center;padding:30px 20px 50px}
+.pie a{display:inline-block;text-decoration:none;background:var(--acc);color:#fff;font-weight:700;
+  padding:14px 26px;border-radius:999px;box-shadow:0 8px 20px rgba(224,122,95,.35);min-height:44px}
+.pie a:focus-visible{outline:3px solid #c8553d;outline-offset:3px}
+.pie small{display:block;margin-top:12px;color:var(--soft);font-size:14px}
+@media(max-width:420px){.polaroid{width:min(70vw,260px)}.polaroid:nth-child(2){margin-top:0}}
+</style>
+<div style="height:50px"></div>
+
+<script>
+{
+  const num = "51948369931";
+
+  const wa = t => "https://wa.me/" + num + "?text=" + encodeURIComponent(t);
+  const hora = document.getElementById("hora");
+  const vamos = document.getElementById("vamos");
+  const fmt = v => { if (!v) return ""; const [h,m] = v.split(":").map(Number);
+    return new Date(2000,0,1,h,m).toLocaleTimeString("es-PE",{hour:"numeric",minute:"2-digit",hour12:true}); };
+  const aviso = document.getElementById("aviso");
+  const act = () => { const h = fmt(hora.value);
+    if (!h) { vamos.classList.add("off"); vamos.removeAttribute("href"); aviso.textContent = "Elige una hora para confirmar"; return; }
+    vamos.classList.remove("off");
+    vamos.href = wa("¡Hola Alex! 😊 Sí, salgamos hoy en la noche a las " + h + " 🌙");
+    aviso.textContent = "Hoy a las " + h + " ✨"; };
+  hora.addEventListener("input", act); hora.addEventListener("change", act); act();
+  document.getElementById("otro").href = wa("Hola Alex 😊 Hoy no puedo, pero podemos salir otro día.");
+
+  const ps = document.querySelectorAll(".hoja p");
+  const io = new IntersectionObserver(entradas => {
+    entradas.forEach(e => {
+      if (!e.isIntersecting) return;
+      const i = [...ps].indexOf(e.target);
+      setTimeout(() => e.target.classList.add("ver"), 200 + (i % 3) * 250);
+      io.unobserve(e.target);
+    });
+  }, { threshold: .2 });
+  ps.forEach(p => io.observe(p));
+  setTimeout(() => ps.forEach(p => p.classList.add("ver")), 6000);
+}
+</script>
+</body>
+</html>
