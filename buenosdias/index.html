@@ -32,6 +32,17 @@ button{background:linear-gradient(100deg,#ffe08a,#f2ac45);box-shadow:0 8px 26px 
 @keyframes brillo{to{background-position:250% 0}}
 @keyframes entrar{from{opacity:0;transform:translateY(30px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+main{display:flex;flex-direction:column;align-items:center;min-height:100vh;min-height:100svh;padding:22px 18px 24px}
+h1{font-size:clamp(38px,11vw,60px)}
+.anio{font-size:clamp(56px,18vw,96px)}
+#reloj{margin:4px 0 0}
+.cielo{flex:1;min-height:34vh}
+.carta{padding:16px 18px;font-size:16px;line-height:1.55;background:rgba(255,250,240,.93)}
+.carta p{margin-bottom:6px}
+.firma{font-size:26px;text-align:center}
+button{margin-top:16px}
+canvas{z-index:2}
+.misti{height:18vh}
 </style>
 </head>
 <body>
@@ -44,12 +55,10 @@ button{background:linear-gradient(100deg,#ffe08a,#f2ac45);box-shadow:0 8px 26px 
   <h1>¡Feliz Año Nuevo!</h1>
   <div class="anio">2027</div>
   <div id="reloj" role="timer"></div>
+  <div class="cielo"></div>
   <div class="carta">
-    <p class="lead">Gracias por cada momento compartido, por las risas y por las experiencias que nos dejaron recuerdos imposibles de olvidar. ❤️</p>
-    <p>Deseo de corazón que este nuevo año llegue a ustedes y a sus familias lleno de <b>salud, amor, paz y bendiciones</b>.</p>
-    <p>Que nunca les falten motivos para sonreír, sueños por cumplir ni personas bonitas en el camino.</p>
-    <p class="brindis">¡Brindemos por un 2027 con momentos aún más especiales! 🥂✨</p>
-    <p class="firma">Con cariño, Alex</p>
+    <p>Gracias por cada momento compartido. Que el 2027 les traiga <b>salud, amor y paz</b> a ustedes y sus familias. 🥂</p>
+    <p class="firma">Con cariño, Alex ❤️</p>
   </div>
   <button id="btn">Lanzar fuegos artificiales 🎆</button>
 </main>
@@ -65,15 +74,15 @@ tick(); setInterval(tick,1000);
 const c=document.getElementById("c"),x=c.getContext("2d");
 const fit=()=>{c.width=innerWidth;c.height=innerHeight}; fit(); addEventListener("resize",fit);
 let chispas=[];
-const boom=()=>{const cx=Math.random()*c.width,cy=c.height*(.08+Math.random()*.45),t=Math.random()*360;
-  for(let i=0;i<60;i++){const a=Math.PI*2*i/60,v=1+Math.random()*3;
+const boom=()=>{const cx=Math.random()*c.width,cy=c.height*(.24+Math.random()*.32),t=Math.random()*360;
+  for(let i=0;i<90;i++){const a=Math.PI*2*i/90,v=1.5+Math.random()*(Math.min(c.width,700)/90);
     chispas.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,v:1,t})}};
-const dibujar=()=>{x.globalCompositeOperation="destination-out";x.fillStyle="rgba(0,0,0,.22)";x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation="source-over";
+const dibujar=()=>{x.globalCompositeOperation="destination-out";x.fillStyle="rgba(0,0,0,.16)";x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation="source-over";
   chispas=chispas.filter(k=>k.v>0);
-  for(const k of chispas){k.x+=k.vx;k.y+=k.vy;k.vy+=.035;k.vx*=.985;k.v-=.013;
-    x.globalAlpha=Math.max(k.v,0);x.fillStyle=`hsl(${k.t},90%,68%)`;x.beginPath();x.arc(k.x,k.y,2,0,7);x.fill()}
+  for(const k of chispas){k.x+=k.vx;k.y+=k.vy;k.vy+=.035;k.vx*=.985;k.v-=.011;
+    x.globalAlpha=Math.max(k.v,0);x.fillStyle=`hsl(${k.t},100%,66%)`;x.beginPath();x.arc(k.x,k.y,3,0,7);x.fill()}
   x.globalAlpha=1;requestAnimationFrame(dibujar)};
-dibujar(); boom(); setInterval(()=>{if(!document.hidden)boom()},1500);
+dibujar(); boom(); setInterval(()=>{if(!document.hidden)boom()},800);
 document.getElementById("btn").addEventListener("click",()=>{for(let i=0;i<5;i++)setTimeout(boom,i*180)});
 }
 </script>
