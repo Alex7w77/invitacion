@@ -74,18 +74,50 @@ const tick=()=>{let s=Math.ceil((meta-Date.now())/1000);
 tick(); setInterval(tick,1000);
 
 const c=document.getElementById("c"),x=c.getContext("2d");
-const fit=()=>{c.width=innerWidth;c.height=innerHeight}; fit(); addEventListener("resize",fit);
-let chispas=[];
-const boom=()=>{const cx=Math.random()*c.width,cy=c.height*(.24+Math.random()*.32),t=Math.random()*360;
-  for(let i=0;i<90;i++){const a=Math.PI*2*i/90,v=1.5+Math.random()*(Math.min(c.width,700)/90);
-    chispas.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,v:1,t})}};
-const dibujar=()=>{x.globalCompositeOperation="destination-out";x.fillStyle="rgba(0,0,0,.16)";x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation="source-over";
-  chispas=chispas.filter(k=>k.v>0);
-  for(const k of chispas){k.x+=k.vx;k.y+=k.vy;k.vy+=.035;k.vx*=.985;k.v-=.011;
-    x.globalAlpha=Math.max(k.v,0);x.fillStyle=`hsl(${k.t},100%,66%)`;x.beginPath();x.arc(k.x,k.y,3,0,7);x.fill()}
-  x.globalAlpha=1;requestAnimationFrame(dibujar)};
-dibujar(); boom(); setInterval(()=>{if(!document.hidden)boom()},800);
-document.getElementById("btn").addEventListener("click",()=>{for(let i=0;i<5;i++)setTimeout(boom,i*180)});
+let W,H,dpr;
+const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};
+fit(); addEventListener("resize",fit);
+const R=(a,b)=>a+Math.random()*(b-a);
+const estrellas=Array.from({length:70},()=>({x:Math.random(),y:Math.random()*.75,f:R(0,7)}));
+let cohetes=[],chispas=[],destellos=[];
+const tipos=["peonia","anillo","corazon","sauce","doble","peonia"];
+const colores=[45,330,190,280,130,12,210];
+const lanzar=(tipo)=>{const ty=H*R(.14,.5),sx=W*R(.15,.85);
+  cohetes.push({x:sx,y:H,vx:R(-.6,.6),vy:-Math.sqrt(2*.12*(H-ty)),t:colores[Math.random()*colores.length|0],tipo:tipo||tipos[Math.random()*tipos.length|0]})};
+const explotar=k=>{const base=Math.min(W,520)/75,t=k.t;
+  destellos.push({x:k.x,y:k.y,t,v:1});
+  const add=(vx,vy,h,o={})=>chispas.push({x:k.x,y:k.y,px:k.x,py:k.y,vx,vy,h,v:1,g:.04,f:.965,d:R(.009,.015),r:2.2,...o});
+  if(k.tipo==="anillo"){for(let i=0;i<70;i++){const a=i/70*6.283;add(Math.cos(a)*base,Math.sin(a)*base,t)}
+    for(let i=0;i<30;i++){const a=i/30*6.283;add(Math.cos(a)*base*.45,Math.sin(a)*base*.45,45)}}
+  else if(k.tipo==="corazon"){for(let i=0;i<90;i++){const a=i/90*6.283,s=base/15;
+    add(16*Math.sin(a)**3*s,-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*s,345,{g:.018,d:.01})}}
+  else if(k.tipo==="sauce"){for(let i=0;i<110;i++){const a=R(0,6.283),v=base*Math.sqrt(Math.random())*.9;
+    add(Math.cos(a)*v,Math.sin(a)*v,42,{g:.05,f:.955,d:R(.006,.009),r:1.7})}}
+  else{for(let i=0;i<130;i++){const a=R(0,6.283),v=base*Math.sqrt(R(.15,1.1));
+    add(Math.cos(a)*v,Math.sin(a)*v,k.tipo==="doble"&&i%2?t+150:t+R(-15,15),{brilla:i%4===0})}}};
+let reloj2=0;
+const dibujar=(ms)=>{
+  x.globalCompositeOperation="destination-out";x.fillStyle="rgba(0,0,0,.24)";x.fillRect(0,0,W,H);
+  x.globalCompositeOperation="lighter";
+  for(const e of estrellas){x.fillStyle=`rgba(255,245,220,${.12+.1*Math.sin(ms/500+e.f)})`;x.fillRect(e.x*W,e.y*H,1.5,1.5)}
+  cohetes=cohetes.filter(k=>{k.x+=k.vx;k.y+=k.vy;k.vy+=.12;
+    x.fillStyle="#ffe9b0";x.beginPath();x.arc(k.x,k.y,2.4,0,7);x.fill();
+    if(Math.random()<.7)chispas.push({x:k.x,y:k.y,px:k.x,py:k.y,vx:R(-.4,.4),vy:R(.3,1.4),h:40,v:.6,g:.02,f:.97,d:.03,r:1.2});
+    if(k.vy>=-1){explotar(k);return false}return true});
+  destellos=destellos.filter(d=>{const g=x.createRadialGradient(d.x,d.y,0,d.x,d.y,150);
+    g.addColorStop(0,`hsla(${d.t},100%,75%,${d.v*.35})`);g.addColorStop(1,"hsla(0,0%,0%,0)");
+    x.fillStyle=g;x.fillRect(d.x-150,d.y-150,300,300);return (d.v-=.07)>0});
+  x.lineCap="round";
+  chispas=chispas.filter(k=>{k.px=k.x;k.py=k.y;k.vx*=k.f;k.vy=k.vy*k.f+k.g;k.x+=k.vx;k.y+=k.vy;k.v-=k.d;
+    if(k.v<=0)return false;
+    const titila=k.brilla&&k.v<.55&&Math.random()<.5;
+    x.strokeStyle=`hsla(${k.h},100%,${titila?95:50+k.v*25}%,${Math.min(k.v*1.4,1)})`;
+    x.lineWidth=titila?k.r*1.8:k.r;x.beginPath();x.moveTo(k.px,k.py);x.lineTo(k.x+.1,k.y);x.stroke();return true});
+  requestAnimationFrame(dibujar)};
+requestAnimationFrame(dibujar);
+lanzar("corazon");setTimeout(()=>lanzar("peonia"),350);
+setInterval(()=>{if(document.hidden)return;lanzar();if(++reloj2%4===0){setTimeout(lanzar,150);setTimeout(lanzar,320)}},850);
+document.getElementById("btn").addEventListener("click",()=>{for(let i=0;i<12;i++)setTimeout(()=>lanzar(i===11?"corazon":""),i*170)});
 }
 </script>
 </body>
